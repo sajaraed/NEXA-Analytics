@@ -439,7 +439,7 @@ export default async function DashboardPage() {
       description: t.settingsDesc,
       href: "/settings",
       icon: "settings",
-      available: false,
+      available: true,
     },
   ];
 
@@ -484,37 +484,36 @@ export default async function DashboardPage() {
               <p className="text-[11px] text-nexa-muted">{t.dashboard}</p>
             </div>
           </Link>
+<nav className="flex-1 space-y-1 overflow-y-auto px-3 py-3">
+  {navigation.map((item) => {
+    const active = item.href === "/dashboard";
 
-          <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-3">
-            {navigation.map((item) => {
-              const active = item.href === "/dashboard";
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        className={`flex items-center gap-3 rounded-lg px-3.5 py-2 text-xs font-medium transition ${
+          active
+            ? "border border-nexa-secondary/25 bg-nexa-primary/20 font-semibold text-nexa-secondary"
+            : "text-nexa-muted hover:bg-white/[0.04] hover:text-nexa-text"
+        }`}
+      >
+        <Icon name={item.icon} />
+        <span>{t[item.key]}</span>
+      </Link>
+    );
+  })}
 
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`flex items-center gap-3 rounded-lg px-3.5 py-2 text-xs font-medium transition ${
-                    active
-                      ? "border border-nexa-secondary/25 bg-nexa-primary/20 font-semibold text-nexa-secondary"
-                      : "text-nexa-muted hover:bg-white/[0.04] hover:text-nexa-text"
-                  }`}
-                >
-                  <Icon name={item.icon} />
-                  <span>{t[item.key]}</span>
-                </Link>
-              );
-            })}
+  <div className="my-2.5 border-t border-nexa-border/60" />
 
-            <div className="my-2.5 border-t border-nexa-border/60" />
-
-            <div className="flex items-center gap-3 rounded-lg px-3.5 py-2 text-xs text-nexa-muted/60">
-              <Icon name="settings" />
-              <span>{t.settings}</span>
-              <span className="ms-auto rounded bg-white/5 px-1.5 py-0.5 text-[10px]">
-                {t.comingSoon}
-              </span>
-            </div>
-          </nav>
+  <Link
+    href="/settings"
+    className="flex items-center gap-3 rounded-lg px-3.5 py-2 text-xs font-medium text-nexa-muted transition hover:bg-white/[0.04] hover:text-nexa-text"
+  >
+    <Icon name="settings" />
+    <span>{t.settings}</span>
+  </Link>
+</nav>
 
           <div className="shrink-0 border-t border-nexa-border/70 p-3">
             <div className="mb-2 flex items-center gap-2.5 rounded-lg border border-nexa-border/60 bg-nexa-card/60 p-2">

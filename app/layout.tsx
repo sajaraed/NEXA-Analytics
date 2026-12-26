@@ -23,9 +23,41 @@ export const metadata: Metadata = {
     default: "NEXA Analytics | تحليلات الأعمال",
     template: "%s | NEXA Analytics",
   },
+
   description:
-    "NEXA Analytics - منصة ذكية لتحليل أداء الأعمال والمبيعات والإيرادات.",
+    "NEXA Analytics - منصة ذكية لإدارة وتحليل أداء الأعمال، ومتابعة المبيعات والإيرادات والمصروفات والعملاء من مكان واحد.",
+
   applicationName: "NEXA Analytics",
+
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
+
+  openGraph: {
+    title: "NEXA Analytics | تحليلات الأعمال",
+    description:
+      "أدر أعمالك بذكاء مع NEXA Analytics. تابع المبيعات والإيرادات والمصروفات والعملاء وحلّل أداء مشروعك من لوحة تحكم واحدة.",
+    siteName: "NEXA Analytics",
+    images: [
+      {
+        url: "/logo.png",
+        width: 512,
+        height: 512,
+        alt: "NEXA Analytics Logo",
+      },
+    ],
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary",
+    title: "NEXA Analytics | تحليلات الأعمال",
+    description:
+      "منصة ذكية لإدارة وتحليل أداء الأعمال والمبيعات والإيرادات.",
+    images: ["/logo.png"],
+  },
 };
 
 export default async function RootLayout({
