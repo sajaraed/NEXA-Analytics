@@ -4,6 +4,8 @@ import { Cairo, Inter } from "next/font/google";
 import { cookies } from "next/headers";
 import "./globals.css";
 
+export const instant = false;
+
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
   variable: "--font-cairo",
@@ -46,4 +48,3 @@ export default async function RootLayout({
     </html>
   );
 }
-
