@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -24,8 +23,10 @@ const translations = {
     create: "Create account",
     footer: "NEXA Analytics — Business intelligence made simple.",
     errors: {
-      offline: "No internet connection. Please check your connection and try again.",
-      invalid: "Invalid email or password. Please check your details and try again.",
+      offline:
+        "No internet connection. Please check your connection and try again.",
+      invalid:
+        "Invalid email or password. Please check your details and try again.",
       rateLimit: "Too many attempts. Please wait a moment before trying again.",
       generic: "Unable to sign in. Something went wrong. Please try again.",
     },
@@ -47,7 +48,8 @@ const translations = {
     footer: "NEXA Analytics — ذكاء الأعمال أصبح أبسط.",
     errors: {
       offline: "لا يوجد اتصال بالإنترنت. تحققي من اتصالك وحاولي مجددًا.",
-      invalid: "البريد الإلكتروني أو كلمة المرور غير صحيحة. تحققي من البيانات وحاولي مجددًا.",
+      invalid:
+        "البريد الإلكتروني أو كلمة المرور غير صحيحة. تحققي من البيانات وحاولي مجددًا.",
       rateLimit: "تم إجراء محاولات كثيرة. يرجى الانتظار قليلًا ثم المحاولة.",
       generic: "تعذر تسجيل الدخول بسبب خطأ غير متوقع. حاولي مرة أخرى.",
     },
@@ -85,10 +87,7 @@ export default function LoginPage() {
     setError("");
   }
 
-  function getLoginError(error: {
-    message?: string;
-    code?: string;
-  }) {
+  function getLoginError(error: { message?: string; code?: string }) {
     if (typeof navigator !== "undefined" && !navigator.onLine) {
       return t.errors.offline;
     }
@@ -140,11 +139,10 @@ export default function LoginPage() {
     try {
       const supabase = createClient();
 
-      const { error: loginError } =
-        await supabase.auth.signInWithPassword({
-          email: email.trim(),
-          password,
-        });
+      const { error: loginError } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
 
       if (loginError) {
         setError(getLoginError(loginError));
@@ -167,46 +165,50 @@ export default function LoginPage() {
     <main
       dir={isArabic ? "rtl" : "ltr"}
       lang={language}
-      className={`flex min-h-screen items-center justify-center bg-[#080d18] px-5 py-12 text-white ${
+      className={`flex min-h-screen items-center justify-center overflow-x-clip bg-nexa-bg px-4 py-8 text-nexa-text sm:px-5 sm:py-12 ${
         isArabic ? "font-[var(--font-cairo)]" : "font-[var(--font-inter)]"
       }`}
     >
       <div className="w-full max-w-md">
-        <div className="mb-10 flex items-center justify-between">
+        <div className="mb-6 flex items-center justify-between gap-3 sm:mb-8">
           <Link
             href="/"
-            className="text-2xl font-bold tracking-[0.2em]"
+            dir="ltr"
+            className="text-xl font-black tracking-[0.2em] text-nexa-white sm:text-2xl"
           >
-            NEXA<span className="text-blue-400">.</span>
+            NEXA<span className="text-nexa-secondary">.</span>
           </Link>
 
           <button
             type="button"
             onClick={toggleLanguage}
-            className="rounded-lg border border-white/10 px-4 py-2 text-sm text-blue-300 transition hover:border-blue-400 hover:text-white"
+            className="rounded-xl border border-nexa-border/70 bg-nexa-sidebar px-3.5 py-2 text-xs font-medium text-nexa-secondary transition hover:border-nexa-secondary hover:text-nexa-white sm:px-4 sm:text-sm"
           >
             {t.language}
           </button>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#101827] p-7 shadow-2xl sm:p-9">
-          <p className="mb-3 text-sm font-medium tracking-widest text-blue-400">
+        <div className="rounded-2xl border border-nexa-border/70 bg-nexa-sidebar p-5 shadow-2xl sm:p-9">
+          <p className="mb-2.5 text-xs font-semibold tracking-widest text-nexa-secondary sm:mb-3 sm:text-sm">
             {t.label}
           </p>
 
-          <h1 className="text-3xl font-semibold tracking-tight">
+          <h1 className="text-2xl font-semibold tracking-tight text-nexa-white sm:text-3xl">
             {t.title}
           </h1>
 
-          <p className="mt-3 text-sm leading-7 text-gray-400">
+          <p className="mt-2.5 text-xs leading-6 text-nexa-muted sm:mt-3 sm:text-sm sm:leading-7">
             {t.description}
           </p>
 
-          <form onSubmit={handleLogin} className="mt-8 space-y-5">
+          <form
+            onSubmit={handleLogin}
+            className="mt-6 space-y-4 sm:mt-8 sm:space-y-5"
+          >
             <div>
               <label
                 htmlFor="email"
-                className="mb-2 block text-sm text-gray-300"
+                className="mb-1.5 block text-xs font-medium text-nexa-silver sm:mb-2 sm:text-sm"
               >
                 {t.email}
               </label>
@@ -220,22 +222,24 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t.emailPlaceholder}
                 dir="ltr"
-                className="w-full rounded-lg border border-white/10 bg-[#0b1220] px-4 py-3 text-left text-sm outline-none transition focus:border-blue-400"
+                className={`w-full rounded-xl border border-nexa-border/70 bg-nexa-bg px-3.5 py-3 text-sm text-nexa-text outline-none transition placeholder:text-nexa-muted/60 focus:border-nexa-secondary sm:px-4 ${
+                  isArabic ? "text-right" : "text-left"
+                }`}
               />
             </div>
 
             <div>
-              <div className="mb-2 flex items-center justify-between gap-3">
+              <div className="mb-1.5 flex items-center justify-between gap-3 sm:mb-2">
                 <label
                   htmlFor="password"
-                  className="text-sm text-gray-300"
+                  className="text-xs font-medium text-nexa-silver sm:text-sm"
                 >
                   {t.password}
                 </label>
 
                 <Link
                   href="/forgot-password"
-                  className="text-xs text-blue-400 hover:text-blue-300"
+                  className="text-xs font-medium text-nexa-secondary transition hover:text-nexa-white"
                 >
                   {t.forgot}
                 </Link>
@@ -249,7 +253,10 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={t.passwordPlaceholder}
-                className="w-full rounded-lg border border-white/10 bg-[#0b1220] px-4 py-3 text-sm outline-none transition focus:border-blue-400"
+                dir="ltr"
+                className={`w-full rounded-xl border border-nexa-border/70 bg-nexa-bg px-3.5 py-3 text-sm text-nexa-text outline-none transition placeholder:text-nexa-muted/60 focus:border-nexa-secondary sm:px-4 ${
+                  isArabic ? "text-right" : "text-left"
+                }`}
               />
             </div>
 
@@ -257,7 +264,7 @@ export default function LoginPage() {
               <p
                 role="alert"
                 aria-live="polite"
-                className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm leading-6 text-red-300"
+                className="rounded-xl border border-rose-400/30 bg-rose-400/10 p-3 text-xs leading-6 text-rose-300 sm:text-sm"
               >
                 {error}
               </p>
@@ -266,24 +273,24 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
+              className="min-h-[46px] w-full rounded-xl border border-nexa-primary bg-nexa-primary px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? t.loading : t.submit}
             </button>
           </form>
 
-          <p className="mt-7 text-center text-sm text-gray-400">
+          <p className="mt-6 text-center text-xs text-nexa-muted sm:mt-7 sm:text-sm">
             {t.noAccount}{" "}
             <Link
               href="/signup"
-              className="font-medium text-blue-400 hover:text-blue-300"
+              className="font-semibold text-nexa-secondary transition hover:text-nexa-white"
             >
               {t.create}
             </Link>
           </p>
         </div>
 
-        <p className="mt-6 text-center text-xs text-gray-500">
+        <p className="mt-5 text-center text-xs text-nexa-muted sm:mt-6">
           {t.footer}
         </p>
       </div>

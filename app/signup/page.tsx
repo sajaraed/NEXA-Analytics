@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -211,40 +210,40 @@ export default function SignupPage() {
     <main
       dir={isArabic ? "rtl" : "ltr"}
       lang={language}
-      className={`flex min-h-screen items-center justify-center bg-nexa-bg px-5 py-12 text-nexa-text ${
+      className={`flex min-h-screen items-center justify-center overflow-x-clip bg-nexa-bg px-4 py-8 text-nexa-text sm:px-5 sm:py-12 ${
         isArabic ? "font-[var(--font-cairo)]" : "font-[var(--font-inter)]"
       }`}
     >
       <div className="w-full max-w-md">
-        <div className="mb-8">
+        <div className="mb-6 flex items-center justify-between sm:mb-8">
           <Link
             href="/"
             dir="ltr"
-            className="text-2xl font-bold tracking-[0.2em] text-nexa-text"
+            className="text-xl font-black tracking-[0.2em] text-nexa-white sm:text-2xl"
           >
             {t.brand}
-            <span className="text-nexa-silver">.</span>
+            <span className="text-nexa-secondary">.</span>
           </Link>
         </div>
 
-        <div className="rounded-2xl border border-nexa-border bg-nexa-sidebar p-7 shadow-2xl sm:p-9">
-          <p className="mb-3 text-sm font-semibold tracking-widest text-nexa-silver">
+        <div className="rounded-2xl border border-nexa-border/70 bg-nexa-sidebar p-5 shadow-2xl sm:p-9">
+          <p className="mb-2.5 text-xs font-semibold tracking-widest text-nexa-secondary sm:mb-3 sm:text-sm">
             {t.step}
           </p>
 
-          <h1 className="text-3xl font-semibold tracking-tight text-nexa-text">
+          <h1 className="text-2xl font-semibold tracking-tight text-nexa-white sm:text-3xl">
             {t.heading}
           </h1>
 
-          <p className="mt-3 text-sm leading-7 text-nexa-muted">
+          <p className="mt-2.5 text-xs leading-6 text-nexa-muted sm:mt-3 sm:text-sm sm:leading-7">
             {t.subtitle}
           </p>
 
-          <form onSubmit={handleSignup} className="mt-8 space-y-5">
+          <form onSubmit={handleSignup} className="mt-6 space-y-4 sm:mt-8 sm:space-y-5">
             <div>
               <label
                 htmlFor="name"
-                className="mb-2 block text-sm text-nexa-silver"
+                className="mb-1.5 block text-xs font-medium text-nexa-silver sm:mb-2 sm:text-sm"
               >
                 {t.name}
               </label>
@@ -259,14 +258,14 @@ export default function SignupPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t.namePlaceholder}
-                className="w-full rounded-lg border border-nexa-border bg-nexa-bg px-4 py-3 text-sm text-nexa-text outline-none transition placeholder:text-nexa-muted/60 focus:border-nexa-secondary"
+                className="w-full rounded-xl border border-nexa-border/70 bg-nexa-bg px-3.5 py-3 text-sm text-nexa-text outline-none transition placeholder:text-nexa-muted/60 focus:border-nexa-secondary sm:px-4"
               />
             </div>
 
             <div>
               <label
                 htmlFor="email"
-                className="mb-2 block text-sm text-nexa-silver"
+                className="mb-1.5 block text-xs font-medium text-nexa-silver sm:mb-2 sm:text-sm"
               >
                 {t.email}
               </label>
@@ -276,17 +275,20 @@ export default function SignupPage() {
                 type="email"
                 autoComplete="email"
                 required
+                dir="ltr"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t.emailPlaceholder}
-                className="w-full rounded-lg border border-nexa-border bg-nexa-bg px-4 py-3 text-sm text-nexa-text outline-none transition placeholder:text-nexa-muted/60 focus:border-nexa-secondary"
+                className={`w-full rounded-xl border border-nexa-border/70 bg-nexa-bg px-3.5 py-3 text-sm text-nexa-text outline-none transition placeholder:text-nexa-muted/60 focus:border-nexa-secondary sm:px-4 ${
+                  isArabic ? "text-right" : "text-left"
+                }`}
               />
             </div>
 
             <div>
               <label
                 htmlFor="password"
-                className="mb-2 block text-sm text-nexa-silver"
+                className="mb-1.5 block text-xs font-medium text-nexa-silver sm:mb-2 sm:text-sm"
               >
                 {t.password}
               </label>
@@ -297,17 +299,20 @@ export default function SignupPage() {
                 autoComplete="new-password"
                 required
                 minLength={8}
+                dir="ltr"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={t.passwordPlaceholder}
-                className="w-full rounded-lg border border-nexa-border bg-nexa-bg px-4 py-3 text-sm text-nexa-text outline-none transition placeholder:text-nexa-muted/60 focus:border-nexa-secondary"
+                className={`w-full rounded-xl border border-nexa-border/70 bg-nexa-bg px-3.5 py-3 text-sm text-nexa-text outline-none transition placeholder:text-nexa-muted/60 focus:border-nexa-secondary sm:px-4 ${
+                  isArabic ? "text-right" : "text-left"
+                }`}
               />
             </div>
 
             {error && (
               <p
                 role="alert"
-                className="rounded-lg border border-red-400/30 bg-red-400/10 p-3 text-sm leading-6 text-red-300"
+                className="rounded-xl border border-rose-400/30 bg-rose-400/10 p-3 text-xs leading-6 text-rose-300 sm:text-sm"
               >
                 {error}
               </p>
@@ -316,7 +321,7 @@ export default function SignupPage() {
             {message && (
               <p
                 role="status"
-                className="rounded-lg border border-emerald-400/30 bg-emerald-400/10 p-3 text-sm leading-6 text-emerald-300"
+                className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-3 text-xs leading-6 text-emerald-300 sm:text-sm"
               >
                 {message}
               </p>
@@ -325,24 +330,24 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg border border-nexa-primary bg-nexa-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-nexa-secondary hover:border-nexa-secondary disabled:cursor-not-allowed disabled:opacity-60"
+              className="min-h-[46px] w-full rounded-xl border border-nexa-primary bg-nexa-primary px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? t.loading : t.submit}
             </button>
           </form>
 
-          <p className="mt-7 text-center text-sm text-nexa-muted">
+          <p className="mt-6 text-center text-xs text-nexa-muted sm:mt-7 sm:text-sm">
             {t.login}{" "}
             <Link
               href="/login"
-              className="font-semibold text-nexa-silver transition hover:text-white"
+              className="font-semibold text-nexa-secondary transition hover:text-nexa-white"
             >
               {t.loginLink}
             </Link>
           </p>
         </div>
 
-        <p className="mt-6 text-center text-xs text-nexa-muted">
+        <p className="mt-5 text-center text-xs text-nexa-muted sm:mt-6">
           {t.footer}
         </p>
       </div>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -106,46 +105,50 @@ export default function ForgotPasswordPage() {
     <main
       dir={isArabic ? "rtl" : "ltr"}
       lang={language}
-      className={`flex min-h-screen items-center justify-center bg-[#080d18] px-5 py-12 text-white ${
+      className={`flex min-h-screen items-center justify-center overflow-x-clip bg-nexa-bg px-4 py-8 text-nexa-text sm:px-5 sm:py-12 ${
         isArabic ? "font-[var(--font-cairo)]" : "font-[var(--font-inter)]"
       }`}
     >
       <div className="w-full max-w-md">
-        <div className="mb-10 flex items-center justify-between">
+        <div className="mb-6 flex items-center justify-between gap-3 sm:mb-8">
           <Link
             href="/"
-            className="text-2xl font-bold tracking-[0.2em]"
+            dir="ltr"
+            className="text-xl font-black tracking-[0.2em] text-nexa-white sm:text-2xl"
           >
-            NEXA<span className="text-blue-400">.</span>
+            NEXA<span className="text-nexa-secondary">.</span>
           </Link>
 
           <button
             type="button"
             onClick={toggleLanguage}
-            className="rounded-lg border border-white/10 px-4 py-2 text-sm text-blue-300 transition hover:border-blue-400 hover:text-white"
+            className="rounded-xl border border-nexa-border/70 bg-nexa-sidebar px-3.5 py-2 text-xs font-medium text-nexa-secondary transition hover:border-nexa-secondary hover:text-nexa-white sm:px-4 sm:text-sm"
           >
             {t.language}
           </button>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#101827] p-7 shadow-2xl sm:p-9">
-          <p className="mb-3 text-sm font-medium tracking-widest text-blue-400">
+        <div className="rounded-2xl border border-nexa-border/70 bg-nexa-sidebar p-5 shadow-2xl sm:p-9">
+          <p className="mb-2.5 text-xs font-semibold tracking-widest text-nexa-secondary sm:mb-3 sm:text-sm">
             {t.label}
           </p>
 
-          <h1 className="text-3xl font-semibold tracking-tight">
+          <h1 className="text-2xl font-semibold tracking-tight text-nexa-white sm:text-3xl">
             {t.title}
           </h1>
 
-          <p className="mt-3 text-sm leading-7 text-gray-400">
+          <p className="mt-2.5 text-xs leading-6 text-nexa-muted sm:mt-3 sm:text-sm sm:leading-7">
             {t.description}
           </p>
 
-          <form onSubmit={handleReset} className="mt-8 space-y-5">
+          <form
+            onSubmit={handleReset}
+            className="mt-6 space-y-4 sm:mt-8 sm:space-y-5"
+          >
             <div>
               <label
                 htmlFor="email"
-                className="mb-2 block text-sm text-gray-300"
+                className="mb-1.5 block text-xs font-medium text-nexa-silver sm:mb-2 sm:text-sm"
               >
                 {t.email}
               </label>
@@ -159,14 +162,16 @@ export default function ForgotPasswordPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t.placeholder}
                 dir="ltr"
-                className="w-full rounded-lg border border-white/10 bg-[#0b1220] px-4 py-3 text-left text-sm outline-none transition focus:border-blue-400"
+                className={`w-full rounded-xl border border-nexa-border/70 bg-nexa-bg px-3.5 py-3 text-sm text-nexa-text outline-none transition placeholder:text-nexa-muted/60 focus:border-nexa-secondary sm:px-4 ${
+                  isArabic ? "text-right" : "text-left"
+                }`}
               />
             </div>
 
             {error && (
               <p
                 role="alert"
-                className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-300"
+                className="rounded-xl border border-rose-400/30 bg-rose-400/10 p-3 text-xs leading-6 text-rose-300 sm:text-sm"
               >
                 {error}
               </p>
@@ -175,7 +180,7 @@ export default function ForgotPasswordPage() {
             {message && (
               <p
                 role="status"
-                className="rounded-lg border border-green-500/20 bg-green-500/10 p-3 text-sm leading-7 text-green-300"
+                className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-3 text-xs leading-6 text-emerald-300 sm:text-sm sm:leading-7"
               >
                 {message}
               </p>
@@ -184,17 +189,17 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
+              className="min-h-[46px] w-full rounded-xl border border-nexa-primary bg-nexa-primary px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? t.sending : t.submit}
             </button>
           </form>
 
-          <p className="mt-7 text-center text-sm text-gray-400">
+          <p className="mt-6 text-center text-xs text-nexa-muted sm:mt-7 sm:text-sm">
             {t.remember}{" "}
             <Link
               href="/login"
-              className="font-medium text-blue-400 hover:text-blue-300"
+              className="font-semibold text-nexa-secondary transition hover:text-nexa-white"
             >
               {t.signIn}
             </Link>
