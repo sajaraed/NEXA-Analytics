@@ -207,17 +207,21 @@ async function updateWorkspace(formData: FormData) {
   ) {
     redirect("/settings?error=invalid");
   }
-
-  const { data: membership, error: membershipError } = await supabase
+const { data: membership, error: membershipError } =
+  await supabase
     .from("workspace_members")
-    .select("workspace_id")
+    .select("workspace_id, role")
     .eq("workspace_id", workspaceId)
     .eq("user_id", user.id)
     .maybeSingle();
 
-  if (membershipError || !membership) {
-    redirect("/settings?error=save");
-  }
+if (
+  membershipError ||
+  !membership ||
+  !["owner", "admin"].includes(membership.role)
+) {
+  redirect("/settings?error=save");
+}
 
   const { error } = await supabase
     .from("workspaces")
